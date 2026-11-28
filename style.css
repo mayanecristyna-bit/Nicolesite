@@ -154,10 +154,13 @@ footer {
 
 /* Páginas das músicas */
 .topo-pagina {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 16px max(4%, calc((100% - 900px) / 2));
+  font-family: Arial, sans-serif;
+  padding: 30px 90vh;
 }
 
 .topo-pagina h1 {
@@ -173,6 +176,91 @@ footer {
 .topo-pagina a:hover {
   text-decoration: underline;
 }
+
+/* Botão do menu */
+.menu-hamburguer {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.botao-menu {
+    background: #ff8fab;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.botao-menu span {
+    width: 27px;
+    height: 3px;
+    background: #000;
+    border-radius: 5px;
+    display: block;
+}
+
+.botao-menu {
+    position: relative;
+    z-index: 1001; /* fica por cima do menu */
+    transition: 0.3s;
+}
+
+.botao-menu span {
+    transition: 0.3s;
+}
+
+/* Quando o menu está aberto, o hambúrguer vira X */
+.botao-menu.ativo span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.botao-menu.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+.botao-menu.ativo span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+/* Links escondidos */
+.links-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: #ffb3c6;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* Quando o JS adiciona a classe "ativo", aparece */
+.links-menu.ativo {
+    display: flex;
+}
+
+.links-menu a {
+    color: #000;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+.links-menu a:hover {
+    transform: scale(1.1);
+}
+
 
 .pagina-musica {
   max-width: 780px;
@@ -241,7 +329,6 @@ footer {
   padding: 8px 0;
 }
 
-
 .voltar {
   margin-top: 4px;
 }
@@ -277,4 +364,3 @@ footer {
     font-size: 25px;
   }
 }
-
