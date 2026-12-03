@@ -186,7 +186,7 @@ footer {
 }
 
 .botao-menu {
-    background: #ff8fab;
+    background: white;
     border: 2px solid #000;
     border-radius: 8px;
     padding: 12px;
@@ -236,11 +236,12 @@ footer {
     left: 0;
     width: 220px;
     height: 100vh;
-    background: #ffb3c6;
+    background: #f8f5f4;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 18px;
+    border-right:  2px solid #222;
 }
 
 /* Quando o JS adiciona a classe "ativo", aparece */
